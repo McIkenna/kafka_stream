@@ -1,0 +1,1 @@
+[2025-04-03 07:00:19,953] INFO [QuorumController id=1] In the last 60000 ms period, 317 controller events were completed, which took an average of 14.96 ms each. The slowest event was writeNoOpRecord(1536238834), which took 239.47 ms. (org.apache.kafka.controller.EventPerformanceMonitor)

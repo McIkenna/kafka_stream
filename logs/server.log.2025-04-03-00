@@ -1,0 +1,1 @@
+[2025-04-03 00:55:27,253] INFO [GroupCoordinator id=1 topic=__consumer_offsets partition=0] Generated 1 tombstone records while cleaning up group metadata in 5 milliseconds. (org.apache.kafka.coordinator.group.GroupCoordinatorShard)

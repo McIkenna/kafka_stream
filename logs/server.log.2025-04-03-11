@@ -1,0 +1,28 @@
+[2025-04-03 11:27:31,668] INFO [SnapshotGenerator id=1] Creating new KRaft snapshot file snapshot 00000000000000042948-0000000001 because we have waited at least 60 minute(s). (org.apache.kafka.image.publisher.SnapshotGenerator)
+[2025-04-03 11:27:31,905] INFO [SnapshotEmitter id=1] Successfully wrote snapshot 00000000000000042948-0000000001 (org.apache.kafka.image.publisher.SnapshotEmitter)
+[2025-04-03 11:28:20,068] ERROR [group-coordinator-event-processor-2]: Failed to run event InternalEvent(name=UpdateImage(tp=__consumer_offsets-5, offset=43043)) due to: Histogram recorded value cannot be negative.. (org.apache.kafka.coordinator.common.runtime.MultiThreadedEventProcessor$EventProcessorThread)
+java.lang.ArrayIndexOutOfBoundsException: Histogram recorded value cannot be negative.
+	at org.HdrHistogram.AbstractHistogram.countsArrayIndex(AbstractHistogram.java:2399) ~[HdrHistogram-2.2.2.jar:?]
+	at org.HdrHistogram.AbstractHistogram.recordSingleValue(AbstractHistogram.java:559) ~[HdrHistogram-2.2.2.jar:?]
+	at org.HdrHistogram.AbstractHistogram.recordValue(AbstractHistogram.java:467) ~[HdrHistogram-2.2.2.jar:?]
+	at org.HdrHistogram.Recorder.recordValue(Recorder.java:136) ~[HdrHistogram-2.2.2.jar:?]
+	at org.apache.kafka.coordinator.common.runtime.HdrHistogram.record(HdrHistogram.java:100) ~[kafka-coordinator-common-4.0.0.jar:?]
+	at org.apache.kafka.coordinator.common.runtime.KafkaMetricHistogram.record(KafkaMetricHistogram.java:128) ~[kafka-coordinator-common-4.0.0.jar:?]
+	at org.apache.kafka.common.metrics.Sensor.recordInternal(Sensor.java:236) ~[kafka-clients-4.0.0.jar:?]
+	at org.apache.kafka.common.metrics.Sensor.record(Sensor.java:197) ~[kafka-clients-4.0.0.jar:?]
+	at org.apache.kafka.coordinator.common.runtime.CoordinatorRuntimeMetricsImpl.recordEventProcessingTime(CoordinatorRuntimeMetricsImpl.java:289) ~[kafka-coordinator-common-4.0.0.jar:?]
+	at org.apache.kafka.coordinator.common.runtime.MultiThreadedEventProcessor$EventProcessorThread.handleEvents(MultiThreadedEventProcessor.java:148) [kafka-coordinator-common-4.0.0.jar:?]
+	at org.apache.kafka.coordinator.common.runtime.MultiThreadedEventProcessor$EventProcessorThread.run(MultiThreadedEventProcessor.java:179) [kafka-coordinator-common-4.0.0.jar:?]
+[2025-04-03 11:28:20,233] ERROR [GroupCoordinator id=1] Execution of UpdateImage(tp=__consumer_offsets-5, offset=43043) failed due to Histogram recorded value cannot be negative.. (org.apache.kafka.coordinator.common.runtime.CoordinatorRuntime)
+java.lang.ArrayIndexOutOfBoundsException: Histogram recorded value cannot be negative.
+	at org.HdrHistogram.AbstractHistogram.countsArrayIndex(AbstractHistogram.java:2399) ~[HdrHistogram-2.2.2.jar:?]
+	at org.HdrHistogram.AbstractHistogram.recordSingleValue(AbstractHistogram.java:559) ~[HdrHistogram-2.2.2.jar:?]
+	at org.HdrHistogram.AbstractHistogram.recordValue(AbstractHistogram.java:467) ~[HdrHistogram-2.2.2.jar:?]
+	at org.HdrHistogram.Recorder.recordValue(Recorder.java:136) ~[HdrHistogram-2.2.2.jar:?]
+	at org.apache.kafka.coordinator.common.runtime.HdrHistogram.record(HdrHistogram.java:100) ~[kafka-coordinator-common-4.0.0.jar:?]
+	at org.apache.kafka.coordinator.common.runtime.KafkaMetricHistogram.record(KafkaMetricHistogram.java:128) ~[kafka-coordinator-common-4.0.0.jar:?]
+	at org.apache.kafka.common.metrics.Sensor.recordInternal(Sensor.java:236) ~[kafka-clients-4.0.0.jar:?]
+	at org.apache.kafka.common.metrics.Sensor.record(Sensor.java:197) ~[kafka-clients-4.0.0.jar:?]
+	at org.apache.kafka.coordinator.common.runtime.CoordinatorRuntimeMetricsImpl.recordEventProcessingTime(CoordinatorRuntimeMetricsImpl.java:289) ~[kafka-coordinator-common-4.0.0.jar:?]
+	at org.apache.kafka.coordinator.common.runtime.MultiThreadedEventProcessor$EventProcessorThread.handleEvents(MultiThreadedEventProcessor.java:148) [kafka-coordinator-common-4.0.0.jar:?]
+	at org.apache.kafka.coordinator.common.runtime.MultiThreadedEventProcessor$EventProcessorThread.run(MultiThreadedEventProcessor.java:179) [kafka-coordinator-common-4.0.0.jar:?]
